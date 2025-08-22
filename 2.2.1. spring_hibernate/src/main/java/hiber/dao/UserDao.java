@@ -4,6 +4,7 @@ import hiber.model.User;
 
 import javax.transaction.Transactional;
 import java.util.List;
+import java.util.Optional;
 
 public interface UserDao {
     @Transactional
@@ -13,5 +14,5 @@ public interface UserDao {
 
     List<User> listUsers();
 
-    User getUserByCarModelAndSeries(String model, int series);
+    Optional<User> getUserByCarModelAndSeries(String model, int series);
 }

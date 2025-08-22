@@ -7,6 +7,7 @@ import hiber.service.UserService;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 
 import java.util.List;
+import java.util.Optional;
 
 public class MainApp {
    public static void main(String[] args) {
@@ -38,7 +39,7 @@ public class MainApp {
       }
 
       System.out.println("\n=== Find user by car ===");
-      User bmwOwner = userService.getUserByCarModelAndSeries("BMW X5", 2021);
+      Optional<User> bmwOwner = userService.getUserByCarModelAndSeries("BMW X5", 2021);
       if (bmwOwner != null) {
          System.out.println("BMW owner found: " + bmwOwner);
       } else {

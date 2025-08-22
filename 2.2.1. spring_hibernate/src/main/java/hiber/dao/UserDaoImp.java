@@ -8,6 +8,7 @@ import org.springframework.stereotype.Repository;
 import javax.persistence.NoResultException;
 import javax.persistence.TypedQuery;
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public class UserDaoImp implements UserDao {
@@ -28,16 +29,17 @@ public class UserDaoImp implements UserDao {
     }
 
     @Override
-    public User getUserByCarModelAndSeries(String model, int series) {
+    public Optional<User> getUserByCarModelAndSeries(String model, int series) {
         try {
-            return sessionFactory.getCurrentSession()
+            User user = sessionFactory.getCurrentSession()
                     .createQuery("FROM User u WHERE u.car.model = :model AND u.car.series = :series", User.class)
                     .setParameter("model", model)
                     .setParameter("series", series)
                     .setMaxResults(1)
                     .uniqueResult();
+            return Optional.ofNullable(user);
         } catch (Exception e) {
-            return null;
+            return Optional.empty();
         }
     }
 
